@@ -1,15 +1,8 @@
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import NoteCreationForm from '@/components/forms/create-note-form';
 import PageContainer from '@/components/layout/page-container';
-import { columns } from '@/components/tables/notes-table/columns';
-import { NotesTable } from '@/components/tables/notes-table/notes-table';
-import { buttonVariants } from '@/components/ui/button';
-import { Heading } from '@/components/ui/heading';
 import { Separator } from '@/components/ui/separator';
 import { Employee } from '@/constants/data';
-import { cn } from '@/lib/utils';
-import { Plus } from 'lucide-react';
-import Link from 'next/link';
 
 const breadcrumbItems = [
   { title: 'Dashboard', link: '/dashboard' },
@@ -42,7 +35,7 @@ export default async function page({ searchParams }: paramsProps) {
       <div className="flex flex-col space-y-4">
         <Breadcrumbs items={breadcrumbItems} />
         <Separator />
-        <NoteCreationForm/>
+        <NoteCreationForm />
       </div>
     </PageContainer>
   );
