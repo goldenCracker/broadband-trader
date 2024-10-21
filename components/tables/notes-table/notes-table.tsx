@@ -35,8 +35,9 @@ import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
-interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
+import { columns } from './columns';
+
+interface DataTableProps<TData> {
   data: TData[];
   searchKey: string;
   pageNo: number;
@@ -48,15 +49,14 @@ interface DataTableProps<TData, TValue> {
   };
 }
 
-export function  NotesTable<TData, TValue>({
-  columns,
+export function NotesTable<TData, TValue>({
   data,
   pageNo,
   searchKey,
   totalUsers,
   pageCount,
   pageSizeOptions = [10, 20, 30, 40, 50]
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -113,7 +113,7 @@ export function  NotesTable<TData, TValue>({
 
   const table = useReactTable({
     data,
-    columns,
+    columns: columns as any,
     pageCount: pageCount ?? -1,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
